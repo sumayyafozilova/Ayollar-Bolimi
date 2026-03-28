@@ -1,0 +1,205 @@
+/* ========================================
+   CARDS.CSS — Mahsulot kartalar va tablar
+   ======================================== */
+
+/* Bo'lim foni */
+.tabs-section {
+  background: var(--cream);
+}
+
+/* Qidiruv paneli */
+.search-bar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 40px;
+  max-width: 600px;
+}
+.search-input {
+  flex: 1;
+  padding: 12px 20px;
+  border: 2px solid var(--border);
+  border-radius: 50px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  background: white;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.search-input:focus {
+  border-color: var(--rose);
+}
+.search-btn {
+  padding: 12px 24px;
+  background: var(--rose);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.search-btn:hover {
+  background: #c0254d;
+}
+
+/* Tablar (Sotuvda / Xizmatlar / Kurslar) */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 40px;
+  border-bottom: 2px solid var(--border);
+  flex-wrap: wrap;
+}
+.tab {
+  padding: 10px 24px;
+  border: none;
+  background: transparent;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.2s;
+  border-radius: 8px 8px 0 0;
+}
+.tab.active {
+  color: var(--rose);
+  border-bottom-color: var(--rose);
+}
+.tab:hover {
+  color: var(--rose);
+  background: var(--rose-pale);
+}
+
+/* Kartalar panjarasi */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+/* Har bir karta */
+.product-card {
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: all 0.3s;
+  cursor: pointer;
+  box-shadow: 0 2px 12px rgba(30,10,20,0.05);
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(30,10,20,0.1);
+}
+
+/* Karta yuqori rasm qismi */
+.card-image {
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  position: relative;
+  background: linear-gradient(135deg, var(--rose-pale), #fff5f8);
+}
+.card-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--rose);
+  color: white;
+  border-radius: 50px;
+  padding: 3px 10px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+/* Karta pastki matn qismi */
+.card-body {
+  padding: 20px;
+}
+
+/* Muallif (Zulfiya Tosheva) */
+.card-author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.author-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--rose), var(--gold));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: white;
+  font-weight: 700;
+}
+.author-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.author-badge {
+  font-size: 0.7rem;
+  color: var(--rose);
+}
+
+.card-title {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+.card-desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+/* Karta pastki qism: narx + tugma */
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.card-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--rose);
+}
+.card-price small {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+.card-stars {
+  font-size: 0.78rem;
+  color: var(--gold);
+}
+.card-btn {
+  padding: 7px 16px;
+  background: var(--rose-pale);
+  border: 1px solid var(--rose-light);
+  color: var(--rose);
+  border-radius: 50px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.card-btn:hover {
+  background: var(--rose);
+  color: white;
+}

@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayollar Bo'limi — Iqtidor & Bozor</title>
+
+  <!-- =====================
+       CSS FAYLLAR
+       Har biri alohida bo'lim uchun
+       ===================== -->
+  <link rel="stylesheet" href="css/base.css">        <!-- Asosiy ranglar -->
+  <link rel="stylesheet" href="css/navbar.css">       <!-- Menyu -->
+  <link rel="stylesheet" href="css/hero.css">         <!-- Bosh qism -->
+  <link rel="stylesheet" href="css/categories.css">   <!-- Kategoriyalar -->
+  <link rel="stylesheet" href="css/cards.css">        <!-- Mahsulot kartalar -->
+  <link rel="stylesheet" href="css/jobs.css">         <!-- Ish o'rinlari -->
+  <link rel="stylesheet" href="css/modal-footer.css"> <!-- Oyna va footer -->
+  <link rel="stylesheet" href="css/how-comments-contact.css"> <!-- Qanday ishlaydi, Izohlar, Aloqa -->
+</head>
+<body>
+
+  <!-- =====================
+       1. NAVBAR — Yuqori menyu
+       navbar.css | modal.js
+       ===================== -->
+  <nav>
+    <div class="nav-logo">Ayollar <span>Bo'limi</span></div>
+
+    <ul class="nav-links">
+      <li><a href="#categories">Kategoriyalar</a></li>
+      <li><a href="#marketplace">Bozor</a></li>
+      <li><a href="#jobs">Ish O'rinlari</a></li>
+      <li><a href="#how">Qanday Ishlaydi</a></li>
+      <li><a href="#comments">Izohlar</a></li>
+      <li><a href="#contact">Aloqa</a></li>
+    </ul>
+
+    <div class="nav-btns">
+      <button class="btn-outline" onclick="openModal('login')">Kirish</button>
+      <button class="btn-primary" onclick="openModal('register')">Ro'yxatdan O'tish</button>
+    </div>
+  </nav>
+
+
+  <!-- =====================
+       2. HERO — Bosh qism
+       hero.css
+       ===================== -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Ayollar uchun, Ayollar tomonidan</div>
+
+      <h1>
+        Sizning <span class="accent">iqtidoringiz</span><br>
+        hammaga <span class="gold">nur sochsin</span>
+      </h1>
+
+      <p>
+        Taomlaringizni soting, hunaringizni o'rgating,
+        kasbingizni toping — barchasi bir joyda!
+      </p>
+
+      <div class="hero-btns">
+        <button class="hero-btn-main" onclick="openModal('register')">🌸 Hoziroq Boshlash</button>
+        <button class="hero-btn-sec" onclick="scrollTo('marketplace')">Bozorni Ko'rish</button>
+      </div>
+
+      <!-- Statistika -->
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">2,400+</div>
+          <div class="stat-label">Faol Ayollar</div>
+        </div>
+        <div>
+          <div class="stat-num">8,500+</div>
+          <div class="stat-label">Mahsulot & Xizmat</div>
+        </div>
+        <div>
+          <div class="stat-num">340+</div>
+          <div class="stat-label">Ish O'rinlari</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- O'ng tomon kartalar (dekoratsiya) -->
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-emoji">🍽️</div>
+        <div class="hero-card-title">Milliy Taomlar</div>
+        <div class="hero-card-sub">Zulfiya — 4.9 ⭐</div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-emoji">💆‍♀️</div>
+        <div class="hero-card-title">Soch Turmaklash</div>
+        <div class="hero-card-sub">Malika — 5.0 ⭐</div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-emoji">🧶</div>
+        <div class="hero-card-title">Qo'l Ishlari</div>
+        <div class="hero-card-sub">Nodira — 4.8 ⭐</div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-emoji">🎨</div>
+        <div class="hero-card-title">Rasm & San'at</div>
+        <div class="hero-card-sub">Dilnoza — 4.9 ⭐</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================
+       3. KATEGORIYALAR
+       categories.css | categories.js
+       ===================== -->
+  <section class="categories" id="categories">
+    <div class="categories-header">
+      <div>
+        <div class="section-tag">Kategoriyalar</div>
+        <h2 class="section-title">Qiziqishingizni Toping</h2>
+        <p class="section-sub">Har qanday iqtidor uchun joy bor</p>
+      </div>
+    </div>
+
+    <div class="cats-grid">
+      <!-- onclick="filterCat(this, 'slug')" — categories.js da ishlaydi -->
+      <div class="cat-card active" onclick="filterCat(this,'all')">
+        <div class="cat-icon">🌟</div>
+        <div class="cat-name">Barchasi</div>
+        <div class="cat-count">8,500+ ta</div>
+      </div>
+      <div class="cat-card" onclick="filterCat(this,'taom')">
+        <div class="cat-icon">🍽️</div>
+        <div class="cat-name">Milliy Taomlar</div>
+        <div class="cat-count">1,240 ta</div>
+      </div>
+      <div class="cat-card" onclick="filterCat(this,'soch')">
+        <div class="cat-icon">💆‍♀️</div>
+        <div class="cat-name">Soch & Go'zallik</div>
+        <div class="cat-count">980 ta</div>
+      </div>
+      <div class="cat-card" onclick="filterCat(this,'qol')">
+        <div class="cat-icon">🧶</div>
+        <div class="cat-name">Qo'l Ishlari</div>
+        <div class="cat-count">760 ta</div>
+      </div>
+      <div class="cat-card" onclick="filterCat(this,'kiyim')">
+        <div class="cat-icon">👗</div>
+        <div class="cat-name">Tikuvchilik</div>
+        <div class="cat-count">540 ta</div>
+      </div>
+      <div class="cat-card" onclick="filterCat(this,'sanat')">
+        <div class="cat-icon">🎨</div>
+        <div class="cat-name">Rasm & San'at</div>
+        <div class="cat-count">430 ta</div>
+      </div>
+      <div class="cat-card" onclick="filterCat(this,'talim')">
+        <div class="cat-icon">📚</div>
+        <div class="cat-name">Dars & Ta'lim</div>
+        <div class="cat-count">620 ta</div>
+      </div>
+      <div class="cat-card" onclick="filterCat(this,'foto')">
+        <div class="cat-icon">📸</div>
+        <div class="cat-name">Fotografiya</div>
+        <div class="cat-count">310 ta</div>
+      </div>
+      <div class="cat-card" onclick="filterCat(this,'musiqa')">
+        <div class="cat-icon">🎵</div>
+        <div class="cat-name">Musiqa & Raqs</div>
+        <div class="cat-count">280 ta</div>
+      </div>
+      <div class="cat-card" onclick="filterCat(this,'bog')">
+        <div class="cat-icon">🌿</div>
+        <div class="cat-name">Bog'dorchilik</div>
+        <div class="cat-count">190 ta</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================
+       4. BOZOR — Mahsulotlar
+       cards.css | tabs.js | categories.js
+       ===================== -->
+  <section class="tabs-section" id="marketplace">
+    <div style="margin-bottom:40px">
+      <div class="section-tag">Bozor</div>
+      <h2 class="section-title">Iqtidorlar Dunyosi</h2>
+      <p class="section-sub">Sotib oling, o'rganing, buyurtma bering</p>
+    </div>
+
+    <!-- Qidiruv -->
+    <div class="search-bar">
+      <input class="search-input" type="text" placeholder="🔍  Mahsulot yoki ism qidiring...">
+      <button class="search-btn">Qidirish</button>
+    </div>
+
+    <!-- Tab tugmalari — tabs.js boshqaradi -->
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab(this,'sotuvda')">🛍️ Sotuvdagi Mahsulotlar</button>
+      <button class="tab" onclick="switchTab(this,'xizmat')">💼 Xizmatlar</button>
+      <button class="tab" onclick="switchTab(this,'kurs')">🎓 Kurslar</button>
+      <button class="tab" onclick="switchTab(this,'iqtidor')">✨ Iqtidor Sahifalari</button>
+    </div>
+
+    <!-- TAB 1: Sotuvdagi mahsulotlar -->
+    <div id="tab-sotuvda" class="cards-grid">
+
+      <div class="product-card">
+        <div class="card-image">🎂<div class="card-badge">Yangi</div></div>
+        <div class="card-body">
+          <div class="card-author">
+            <div class="author-avatar">Z</div>
+            <div>
+              <div class="author-name">Zulfiya Tosheva</div>
+              <div class="author-badge">⭐ 4.9 · Toshkent</div>
+            </div>
+          </div>
+          <div class="card-title">Uy sharoitida tayyorlangan qatlamli tort</div>
+          <div class="card-desc">Tabiiy mahsulotlardan, zakazga — 1 kun oldin buyurtma bering</div>
+          <div class="card-footer">
+            <div>
+              <div class="card-price">85,000 <small>so'm</small></div>
+              <div class="card-stars">⭐⭐⭐⭐⭐ (42)</div>
+            </div>
+            <button class="card-btn" onclick="addToCart()">Buyurtma</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="card-image">🧣</div>
+        <div class="card-body">
+          <div class="card-author">
+            <div class="author-avatar">N</div>
+            <div>
+              <div class="author-name">Nodira Xolmatova</div>
+              <div class="author-badge">⭐ 4.8 · Samarqand</div>
+            </div>
+          </div>
+          <div class="card-title">Qo'lda to'qilgan jun ro'mol</div>
+          <div class="card-desc">Issiq, chiroyli, turli ranglar mavjud</div>
+          <div class="card-footer">
+            <div>
+              <div class="card-price">120,000 <small>so'm</small></div>
+              <div class="card-stars">⭐⭐⭐⭐⭐ (28)</div>
+            </div>
+            <button class="card-btn" onclick="addToCart()">Buyurtma</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="card-image">🌸<div class="card-badge">Top</div></div>
+        <div class="card-body">
+          <div class="card-author">
+            <div class="author-avatar">D</div>
+            <div>
+              <div class="author-name">Dilnoza Karimova</div>
+              <div class="author-badge">⭐ 5.0 · Buxoro</div>
+            </div>
+          </div>
+          <div class="card-title">Qo'lda ishlangan sopoldan guldasta</div>
+          <div class="card-desc">Unikal dizayn, har biri noyob — hadya uchun ideal</div>
+          <div class="card-footer">
+            <div>
+              <div class="card-price">200,000 <small>so'm</small></div>
+              <div class="card-stars">⭐⭐⭐⭐⭐ (61)</div>
+            </div>
+            <button class="card-btn" onclick="addToCart()">Buyurtma</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="card-image">🍲</div>
+        <div class="card-body">
+          <div class="card-author">
+            <div class="author-avatar">M</div>
+            <div>
+              <div class="author-name">Malika Yusupova</div>
+              <div class="author-badge">⭐ 4.9 · Namangan</div>
+            </div>
+          </div>
+          <div class="card-title">Uy lag'moni (10 kishilik)</div>
+          <div class="card-desc">Haqiqiy uyga o'xshash ta'm, teshuvda yetkaziladi</div>
+          <div class="card-footer">
+            <div>
+              <div class="card-price">150,000 <small>so'm</small></div>
+              <div class="card-stars">⭐⭐⭐⭐⭐ (35)</div>
+            </div>
+            <button class="card-btn" onclick="addToCart()">Buyurtma</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="card-image">👗<div class="card-badge">Yangi</div></div>
+        <div class="card-body">
+          <div class="card-author">
+            <div class="author-avatar">G</div>
+            <div>
+              <div class="author-name">Gulnora Mirzaeva</div>
+              <div class="author-badge">⭐ 4.7 · Andijon</div>
+            </div>
+          </div>
+          <div class="card-title">Milliy atlas ko'ylak (zakazga tikish)</div>
+          <div class="card-desc">O'lchov bo'yicha tikiladigan bayramlik ko'ylak</div>
+          <div class="card-footer">
+            <div>
+              <div class="card-price">350,000 <small>so'm</small></div>
+              <div class="card-stars">⭐⭐⭐⭐ (19)</div>
+            </div>
+            <button class="card-btn" onclick="addToCart()">Buyurtma</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="card-image">🎨</div>
+        <div class="card-body">
+          <div class="card-author">
+            <div class="author-avatar">S</div>
+            <div>
+              <div class="author-name">Sarvinoz Ergasheva</div>
+              <div class="author-badge">⭐ 4.9 · Toshkent</div>
+            </div>
+          </div>
+          <div class="card-title">Portret rasm (akvarelda)</div>
+          <div class="card-desc">Fotodan portret chizaman, A3 o'lcham</div>
+          <div class="card-footer">
+            <div>
+              <div class="card-price">180,000 <small>so'm</small></div>
+              <div class="card-stars">⭐⭐⭐⭐⭐ (47)</div>
+            </div>
+            <button class="card-btn" onclick="addToCart()">Buyurtma</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TAB 2: Xizmatlar -->
+    <div id="tab-xizmat" class="cards-grid" style="display:none">
+      <div class="product-card">
+        <div class="card-image">💇‍♀️</div>
+        <div class="card-body">
+          <div class="card-author">
+            <div class="author-avatar">L</div>
+            <div>
+              <div class="author-name">Laylo Hasanova</div>
+              <div class="author-badge">⭐ 5.0 · Toshkent</div>
+            </div>
+          </div>
+          <div class="card-title">Uyga kelib soch turmaklayman</div>
+          <div class="card-desc">To'y, tadbir uchun — 2 soat, barcha material bilan</div>
+          <div class="card-footer">
+            <div>
+              <div class="card-price">200,000 <small>so'm/seans</small></div>
+              <div class="card-stars">⭐⭐⭐⭐⭐ (83)</div>
+            </div>
+            <button class="card-btn" onclick="addToCart()">Band qilish</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="card-image">💅</div>
+        <div class="card-body">
+          <div class="card-author">
+            <div class="author-avatar">F</div>
+            <div>
+              <div class="author-name">Feruza Alieva</div>
+              <div class="author-badge">⭐ 4.8 · Chilonzor</div>
+            </div>
+          </div>
+          <div class="card-title">Manikur & Pedikur (uyga kelib)</div>
+          <div class="card-desc">Gel lak, frantsuz, dizayn — barcha asboblar bilan</div>
+          <div class="card-footer">
+            <div>
+              <div class="card-price">120,000 <small>so'm</small></div>
+              <div class="card-stars">⭐⭐⭐⭐⭐ (54)</div>
+            </div>
+            <button class="card-btn" onclick="addToCart()">Band qilish</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: Kurslar -->
+    <div id="tab-kurs" class="cards-grid" style="display:none">
+      <div class="product-card">
+        <div class="card-image">👩‍🍳</div>
+        <div class="card-body">
+          <div class="card-author">
+            <div class="author-avatar">Z</div>
+            <div>
+              <div class="author-name">Zulfiya Tosheva</div>
+              <div class="author-badge">⭐ 5.0 · Online</div>
+            </div>
+          </div>
+          <div class="card-title">Tortchilik asoslari — 10 darslik kurs</div>
+          <div class="card-desc">Boshlang'ichdan professional darajagacha</div>
+          <div class="card-footer">
+            <div>
+              <div class="card-price">450,000 <small>so'm</small></div>
+              <div class="card-stars">⭐⭐⭐⭐⭐ (120)</div>
+            </div>
+            <button class="card-btn" onclick="addToCart()">Sotib olish</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: Iqtidor Sahifalari -->
+    <div id="tab-iqtidor" class="cards-grid" style="display:none">
+      <div class="product-card">
+        <div class="card-image" style="font-size:4rem;background:linear-gradient(135deg,#fff0f3,#ffe4ea)">Z</div>
+        <div class="card-body">
+          <div class="card-title">Zulfiya Tosheva</div>
+          <div class="card-desc">Tortchi, oshpaz, kurs o'qituvchisi — 5 yillik tajriba</div>
+          <div class="card-footer">
+            <div><div class="card-stars">⭐ 4.9 · 42 mijoz</div></div>
+            <button class="card-btn" onclick="showToast('Sahifaga o\'tildi')">Ko'rish</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- =====================
+       5. ISH O'RINLARI
+       jobs.css | categories.js (applyJob)
+       ===================== -->
+  <section class="jobs" id="jobs">
+    <div class="section-tag">Ish O'rinlari</div>
+    <h2 class="section-title">Ayollar uchun Vakansiyalar</h2>
+    <p class="section-sub">Uydan yoki ofisdan — o'zingizga mos ishni toping</p>
+
+    <div class="jobs-list">
+
+      <div class="job-card">
+        <div class="job-icon">👩‍💻</div>
+        <div class="job-info">
+          <div class="job-title">Online Kontent Menejer</div>
+          <div class="job-meta">📍 Masofadan · To'liq stavka</div>
+          <div class="job-tags">
+            <span class="job-tag">SMM</span>
+            <span class="job-tag">Ijodiy</span>
+            <span class="job-tag">Masofadan</span>
+          </div>
+        </div>
+        <div class="job-salary">2–4 mln<br><small style="color:var(--muted);font-size:0.7rem">so'm/oy</small></div>
+        <button class="job-apply" onclick="showToast('Ariza yuborildi ✅')">Ariza</button>
+      </div>
+
+      <div class="job-card">
+        <div class="job-icon">🍳</div>
+        <div class="job-info">
+          <div class="job-title">Uy oshpazi (Catering)</div>
+          <div class="job-meta">📍 Toshkent · Qisman stavka</div>
+          <div class="job-tags">
+            <span class="job-tag">Oshpaz</span>
+            <span class="job-tag">Toshkent</span>
+          </div>
+        </div>
+        <div class="job-salary">1.5–3 mln<br><small style="color:var(--muted);font-size:0.7rem">so'm/oy</small></div>
+        <button class="job-apply" onclick="showToast('Ariza yuborildi ✅')">Ariza</button>
+      </div>
+
+      <div class="job-card">
+        <div class="job-icon">✂️</div>
+        <div class="job-info">
+          <div class="job-title">Tikuvchi (Atelier)</div>
+          <div class="job-meta">📍 Samarqand · To'liq stavka</div>
+          <div class="job-tags">
+            <span class="job-tag">Tikuvchi</span>
+            <span class="job-tag">Kreativ</span>
+          </div>
+        </div>
+        <div class="job-salary">2–5 mln<br><small style="color:var(--muted);font-size:0.7rem">so'm/oy</small></div>
+        <button class="job-apply" onclick="showToast('Ariza yuborildi ✅')">Ariza</button>
+      </div>
+
+      <div class="job-card">
+        <div class="job-icon">📚</div>
+        <div class="job-info">
+          <div class="job-title">Online Muallim (Matematika/Ingliz)</div>
+          <div class="job-meta">📍 Masofadan · Qisman stavka</div>
+          <div class="job-tags">
+            <span class="job-tag">Ta'lim</span>
+            <span class="job-tag">Online</span>
+          </div>
+        </div>
+        <div class="job-salary">1–4 mln<br><small style="color:var(--muted);font-size:0.7rem">so'm/oy</small></div>
+        <button class="job-apply" onclick="showToast('Ariza yuborildi ✅')">Ariza</button>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =====================
+       6. QANDAY ISHLAYDI
+       how-comments-contact.css
+       ===================== -->
+  <section class="how" id="how">
+    <div style="max-width:560px">
+      <div class="section-tag">Qanday Ishlaydi</div>
+      <h2 class="section-title">4 ta oddiy qadam</h2>
+      <p class="section-sub">Ro'yxatdan o'ting va iqtidoringizni dunyoga ko'rsating</p>
+    </div>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-icon">👤</div>
+        <h3>Hisob oching</h3>
+        <p>Telefon yoki email orqali tezda ro'yxatdan o'ting va o'z profilingizni sozlang</p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-icon">✨</div>
+        <h3>Iqtidoringizni joylang</h3>
+        <p>Mahsulot, xizmat yoki kurs qo'shing — rasm, narx va tavsif bilan</p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-icon">💰</div>
+        <h3>Buyurtma oling</h3>
+        <p>Mijozlar sizni topadi, buyurtma beradi — siz esa daromad topasiz!</p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-icon">🚀</div>
+        <h3>O'sing va rivojlaning</h3>
+        <p>Reyting, sharhlar va ko'proq mijozlar bilan o'z biznesingizni kengaytiring</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =====================
+       7. OMMAVIY IZOHLAR
+       how-comments-contact.css | comments.js
+       ===================== -->
+  <section class="comments-section" id="comments">
+    <div class="section-tag">Izohlar</div>
+    <h2 class="section-title">Ayollar Nima Deydi?</h2>
+    <p class="section-sub">Fikr va takliflaringizni baham ko'ring — barchaga ochiq!</p>
+
+    <!-- Izoh yozish formasi -->
+    <div class="comment-form">
+      <h3>💬 Izoh qoldiring</h3>
+      <div class="comment-form-row">
+        <input type="text" id="comment-name" placeholder="Ismingiz (masalan: Zulfiya)">
+        <input type="text" id="comment-city" placeholder="Shahringiz (ixtiyoriy)">
+      </div>
+      <textarea id="comment-text" placeholder="Fikringizni yozing... Bu platforma haqida nima o'ylaysiz? 🌸"></textarea>
+      <button class="comment-submit" onclick="submitComment()">🌸 Izoh Yuborish</button>
+    </div>
+
+    <!-- Izohlar ro'yxati — comments.js to'ldiradi -->
+    <div class="comments-list" id="comments-list">
+      <!-- JavaScript avtomatik to'ldiradi -->
+    </div>
+  </section>
+
+
+  <!-- =====================
+       8. ALOQA
+       how-comments-contact.css
+       ===================== -->
+  <section class="contact-section" id="contact">
+    <div class="section-tag">Aloqa</div>
+    <h2 class="section-title">Biz bilan bog'laning</h2>
+    <p class="section-sub">Savollaringiz bormi? Istalgan vaqt murojaat qiling!</p>
+
+    <div class="contact-cards">
+
+      <!-- Telefon -->
+      <a class="contact-card" href="tel:+998971695552">
+        <div class="contact-icon">📞</div>
+        <div class="contact-label">Telefon</div>
+        <div class="contact-value">+998 97 169 55 52</div>
+      </a>
+
+      <!-- Telegram -->
+      <a class="contact-card" href="https://t.me/Zavjatun_Abdurasul" target="_blank">
+        <div class="contact-icon">✈️</div>
+        <div class="contact-label">Telegram</div>
+        <div class="contact-value">@Zavjatun_Abdurasul</div>
+      </a>
+
+      <!-- Yordam -->
+      <a class="contact-card" href="https://t.me/Zavjatun_Abdurasul" target="_blank">
+        <div class="contact-icon">🌸</div>
+        <div class="contact-label">Yordam kerakmi?</div>
+        <div class="contact-value">Telegramda yozing</div>
+      </a>
+
+    </div>
+  </section>
+
+
+  <!-- =====================
+       9. CTA — Chaqiruv
+       modal-footer.css | modal.js
+       ===================== -->
+  <section class="cta">
+    <h2>Bugun iqtidoringizni<br>namoyish eting! 🌸</h2>
+    <p>Minglab ayollar allaqachon boshlagan — siz ham keling!</p>
+    <button class="cta-btn" onclick="openModal('register')">🚀 Bepul Ro'yxatdan O'tish</button>
+  </section>
+
+
+  <!-- =====================
+       10. FOOTER — Pastki qism
+       modal-footer.css
+       ===================== -->
+  <footer>
+    <div class="footer-logo">Ayollar <span>Bo'limi</span></div>
+    <div class="footer-links">
+      <a href="#how">Qanday Ishlaydi</a>
+      <a href="tel:+998971695552">Aloqa</a>
+      <a href="https://t.me/Zavjatun_Abdurasul" target="_blank">Yordam</a>
+      <a href="#comments">Izohlar</a>
+    </div>
+    <div>© 2025 Ayollar Bo'limi. Barcha huquqlar himoyalangan.</div>
+  </footer>
+
+
+  <!-- =====================
+       MODAL — Kirish/Ro'yxat oynasi
+       modal-footer.css | modal.js
+       ===================== -->
+  <div class="modal-overlay" id="modal" onclick="closeModal(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="modal-title">Kirish</div>
+        <button class="modal-close" onclick="closeModalDirect()">✕</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button class="modal-tab active" id="tab-login" onclick="switchModal('login')">Kirish</button>
+        <button class="modal-tab" id="tab-signup" onclick="switchModal('register')">Ro'yxat</button>
+      </div>
+
+      <!-- Kirish formasi -->
+      <div id="form-login">
+        <div class="form-group">
+          <label>Telefon</label>
+          <input type="text" placeholder="+998 90 000 00 00">
+        </div>
+        <div class="form-group">
+          <label>Parol</label>
+          <input type="password" placeholder="Parolingiz">
+        </div>
+        <button class="form-submit" onclick="handleLogin()">Kirish 🌸</button>
+      </div>
+
+      <!-- Ro'yxat formasi -->
+      <div id="form-register" style="display:none">
+        <div class="form-group">
+          <label>Ismingiz</label>
+          <input type="text" placeholder="To'liq ismingiz">
+        </div>
+        <div class="form-group">
+          <label>Telefon</label>
+          <input type="text" placeholder="+998 90 000 00 00">
+        </div>
+        <div class="form-group">
+          <label>Shahar</label>
+          <select>
+            <option>Toshkent</option>
+            <option>Samarqand</option>
+            <option>Buxoro</option>
+            <option>Namangan</option>
+            <option>Andijon</option>
+            <option>Farg'ona</option>
+            <option>Boshqa</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Iqtidoringiz haqida</label>
+          <textarea placeholder="Nimalar qila olasiz?"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Parol</label>
+          <input type="password" placeholder="Kamida 8 ta belgi">
+        </div>
+        <button class="form-submit" onclick="handleRegister()">Ro'yxatdan O'tish 🌸</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =====================
+       TOAST — Bildirishnoma
+       modal-footer.css | toast.js
+       ===================== -->
+  <div class="toast" id="toast">✅ <span id="toast-msg"></span></div>
+
+
+  <!-- =====================
+       JS FAYLLAR
+       Har biri alohida vazifa uchun
+       ===================== -->
+  <script src="js/toast.js"></script>         <!-- Bildirishnomalar -->
+  <script src="js/modal.js"></script>         <!-- Kirish/Ro'yxat oynasi -->
+  <script src="js/tabs.js"></script>          <!-- Bozor tablari -->
+  <script src="js/categories.js"></script>    <!-- Kategoriya va savat -->
+  <script src="js/comments.js"></script>      <!-- Ommaviy izohlar -->
+
+</body>
+</html>

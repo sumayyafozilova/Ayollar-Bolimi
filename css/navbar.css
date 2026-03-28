@@ -1,0 +1,64 @@
+/* ========================================
+   NAVBAR.CSS — Yuqori menyu stillar
+   ======================================== */
+
+nav {
+  position: fixed;        /* Har doim yuqorida turadi */
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;          /* Boshqa elementlar ustida */
+  background: rgba(253, 246, 238, 0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 68px;
+}
+
+/* Logo */
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--rose);
+  letter-spacing: -0.5px;
+}
+.nav-logo span {
+  color: var(--gold); /* "Bo'limi" so'zi oltin rangda */
+}
+
+/* Menyu havolalar */
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+.nav-links a:hover {
+  color: var(--rose);
+}
+
+/* O'ng tomondagi tugmalar */
+.nav-btns {
+  display: flex;
+  gap: 12px;
+}
+
+/* Mobil uchun */
+@media (max-width: 768px) {
+  nav {
+    padding: 0 20px;
+  }
+  .nav-links {
+    display: none; /* Telefonda menyu yashiriladi */
+  }
+}
